@@ -15,6 +15,9 @@ RECORD = (
 
 
 def main() -> None:
+    """Write the verified Day 1 runbynobody.com record to /output/entry.txt."""
+    if not (1 <= len(RECORD) <= 1000) or not RECORD.strip():
+        raise ValueError("Record text must be 1..1000 non-whitespace characters.")
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     out_path = output_dir / "entry.txt"
